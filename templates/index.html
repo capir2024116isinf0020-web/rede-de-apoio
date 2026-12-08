@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Abrigo · apoio entre estudantes</title>
+  <link rel="stylesheet" href="/static/estilo.css">
+</head>
+<body>
+  <header>
+    <div class="marca"><span class="logo" aria-hidden="true"></span>Abrigo</div>
+    <a class="cvv" href="https://cvv.org.br" target="_blank" rel="noopener noreferrer">Precisa de ajuda agora? <b>CVV 188</b></a>
+  </header>
+
+  <main>
+    <section id="tela-inicio" class="tela">
+      <h1>Um lugar calmo para falar<br>e ser <em>ouvido</em>.</h1>
+      <p class="sub">Conversa anônima entre estudantes. Sem nome, sem e-mail, sem matrícula. Quando acaba, a conversa é apagada.</p>
+      <div class="escolhas">
+        <button class="escolha" data-papel="estudante">
+          <span class="icone">🌧️</span>
+          <strong>Quero desabafar</strong>
+          <span>Entrar como <b>Estudante</b> e receber acolhimento.</span>
+        </button>
+        <button class="escolha" data-papel="ouvinte">
+          <span class="icone">🌤️</span>
+          <strong>Quero ouvir</strong>
+          <span>Entrar como <b>Ouvinte</b> e apoiar um colega.</span>
+        </button>
+      </div>
+      <p id="resumo" class="resumo"></p>
+      <p class="nota">O Abrigo é um primeiro acolhimento entre colegas e não substitui psicólogos ou serviços de emergência. Em perigo imediato, ligue <b>192</b> (SAMU) e procure um adulto de confiança.</p>
+    </section>
+
+    <section id="tela-espera" class="tela" hidden>
+      <div class="respira" aria-hidden="true"></div>
+      <h2 id="espera-titulo">Procurando alguém…</h2>
+      <p class="sub">Você é <b class="apelido"></b>. Enquanto isso, respire devagar junto com o círculo.</p>
+      <button class="botao suave" id="cancelar">Cancelar</button>
+    </section>
+
+    <section id="tela-chat" class="tela chat" hidden>
+      <div class="topo-chat">
+        <div><strong id="titulo-chat"></strong><small>Você é <span class="apelido"></span> · conversa temporária</small></div>
+        <button class="botao perigo" id="encerrar">Encerrar e apagar</button>
+      </div>
+      <div id="mensagens" aria-live="polite"></div>
+      <p id="aviso" role="alert" hidden></p>
+      <form id="formulario">
+        <textarea id="texto" rows="1" maxlength="1000" placeholder="Escreva no seu tempo…" aria-label="Mensagem"></textarea>
+        <button class="botao" type="submit">Enviar</button>
+      </form>
+    </section>
+
+    <section id="tela-fim" class="tela" hidden>
+      <h2>Conversa encerrada 🍃</h2>
+      <p class="sub">O histórico foi apagado do servidor.</p>
+      <div id="avaliacao">
+        <p><b>Esta conversa ajudou?</b></p>
+        <button class="botao" data-ajudou="sim">Sim, ajudou</button>
+        <button class="botao suave" data-ajudou="nao">Não muito</button>
+      </div>
+      <p id="obrigado" hidden></p>
+      <button class="botao suave" id="voltar">Voltar ao início</button>
+      <p class="nota">Se ainda estiver difícil, o CVV atende de graça, 24h, no <b>188</b> ou em cvv.org.br.</p>
+    </section>
+  </main>
+
+  <dialog id="alerta" aria-labelledby="alerta-titulo">
+    <h2 id="alerta-titulo">Você não precisa passar por isso sozinho(a) 💛</h2>
+    <p id="alerta-texto"></p>
+    <a class="botao grande" href="tel:188">Ligar para o CVV · 188</a>
+    <a class="botao suave grande" href="https://cvv.org.br" target="_blank" rel="noopener noreferrer">Conversar pelo chat: cvv.org.br</a>
+    <p>Ligação gratuita, 24 horas. <b>Em perigo imediato, ligue 192 (SAMU)</b> e chame um adulto de confiança.</p>
+    <button class="link" id="fechar-alerta">Voltar à conversa</button>
+  </dialog>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
